@@ -1,0 +1,7 @@
+node_modules/
+dist/
+
+# Your own setup. These hold secrets, email contents and sign-in tokens.
+haystack.yaml
+.env
+.haystack/

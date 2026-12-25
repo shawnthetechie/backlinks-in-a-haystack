@@ -1,0 +1,86 @@
+# Settings for backlinks-in-a-haystack. Only "me" and "my_sites" are needed. Everything else shows its default.
+# To use a line that starts with "#", remove the "#" and the space after it, and delete the line it replaces.
+# Secrets don't belong here. They go into .env, under the names in the comments below. If you need two of a kind,
+# such as two WordPress sites, give the second one a name of its own with password_env, key_env, token_env or url_env.
+
+me:
+  name: Your Name
+  # signature: |                # goes under your emails in place of the name
+  #   Your Name
+  #   Founder of Example
+
+# If you list several sites, an offer goes to the one it names or was sent to. If that's not clear, it goes to the first.
+my_sites:
+  - url: https://example.com
+    about: Describe your site and its readers here, in a sentence or two
+    # Pages you want links to. Without any, the tool picks from your articles.
+    # link_targets:
+    #   - https://example.com/blog/my-best-guide
+    #   - url: https://www.linkedin.com/posts/you-123      # a social post of yours works too
+    #     about: How we cut our on-call load in half
+    # How a partner's link gets into your posts. With "manual" the tool tells you what to add and where.
+    cms: manual
+    # cms: { type: wordpress, username: you }                               # WORDPRESS_APP_PASSWORD in .env
+    # cms: ghost                                                            # GHOST_ADMIN_KEY in .env
+    # cms: { type: ghost, admin_url: https://you.ghost.io }                 # if Ghost's editor isn't at the same address as your site
+    # cms: { type: github, repo: you/site, path: "content/blog/{slug}.md" } # GITHUB_TOKEN in .env, opens a pull request
+    #   optional: branch: main, pull_request: false
+
+# What may happen without you. With all three off, answers wait as Gmail drafts and you approve every change.
+autopilot:
+  send_replies: false           # a doubtful case still waits as a draft
+  edit_my_site: false
+  share_posts: false            # recommends the partner's page in your channels below, once both links are up
+
+# How emails are found. "gmail_search" looks for the usual words. "jev" reads the first lines of every email instead,
+# so it also finds offers that avoid those words, and TypeSafe AI gets to see them.
+finder: gmail_search
+# finder: jev                                                               # JEV_API_KEY in .env, from typesafe.ai
+# finder: { type: jev, via: openrouter }                                    # JEV_API_KEY in .env, from openrouter.ai
+
+search:
+  newer_than_days: 30
+  extra_words: []               # more words for "gmail_search", such as "collab"
+
+# Numbers about websites. Without a service, the tool judges by what it sees on the site.
+metrics: none
+# metrics: ahrefs_free                                                      # AHREFS_API_KEY, a free account is enough
+# metrics: ahrefs                                                           # AHREFS_API_KEY, from the Lite plan on
+# metrics: { type: semrush, country: US }                                   # SEMRUSH_API_KEY
+# metrics: dataforseo                                                       # DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD
+
+# When a site is good enough.
+standards:
+  # min_authority: 20           # 0 to 100. Every service has its own scale, so each one brings its own default.
+  min_monthly_visits: 300       # only counts if the service knows it
+  min_age_months: 12            # younger sites are not refused, but you get to look first
+  never: [gambling, adult, loans, crypto, pharmacy, essay_writing, piracy]
+  blocked_sites: []             # such as [spam.example, more-spam.example]
+  trusted_sites: []             # never checked
+
+swap:
+  who_goes_first: them          # or "me"
+  # "nofollow" or "sponsored" asks Google not to count your link. See "Google and link swaps" in the README. In Markdown
+  # posts such a link is written as HTML, which Hugo leaves out unless "unsafe" is on in its Goldmark settings.
+  link_rel: ""
+  follow_up_after_days: 5       # a reminder, when nothing happens
+  max_follow_ups: 1             # for each email that stays without an answer
+  give_up_after_days: 21
+
+limits:
+  emails_per_day: 10
+  new_swaps_per_month: 4
+  swap_links_per_page: 1
+  sites_checked_per_email: 12
+  new_emails_per_run: 40
+  pages_shared_per_day: 1
+  questions_per_day: 300        # to Claude, so that a flood of emails can't run up a bill
+
+# Your own channels. X, LinkedIn and others are reached through Buffer.
+social: []
+# social:
+#   - { type: bluesky, handle: you.bsky.social }                            # BLUESKY_APP_PASSWORD in .env. If your account isn't on bsky.social, add server: https://your.server
+#   - { type: buffer, channel: linkedin }                                   # BUFFER_API_KEY in .env. If you have two there, use the channel's name.
+#   - webhook                                                               # SOCIAL_WEBHOOK_URL in .env
+
+model: claude-opus-5-6          # claude-haiku-5-5 costs a fraction. "What Claude costs" in the README shows how to test it first.
