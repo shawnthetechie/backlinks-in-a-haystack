@@ -35,6 +35,25 @@ With `swap.link_rel: nofollow`, your links are marked so that Google generally d
 
 ## What happens to an email
 
+```mermaid
+flowchart TD
+    offer["Finds a swap offer in your Gmail"] -- "names a site" --> check["Checks the sites behind it"]
+    offer -- "names none" --> ask["Drafts a reply asking for their list"]
+    ask -- "they answer" --> check
+    check -- "trash, or they want money" --> junk["Files it as junk, no reply"]
+    check -- "good or maybe" --> pages["Picks a page on both sites, drafts the reply"]
+    pages --> send("You read the draft and send it")
+    send --> look["Looks for their link"]
+    look -- "not there" --> remind["Drafts one reminder, gives up after 21 days"]
+    look -- "it's up" --> approve("You see the change to your post and say yes")
+    approve --> weekly["Puts your link up, checks both every week"]
+    weekly -- "theirs is gone" --> gone["Drafts an email asking what happened"]
+    classDef you fill:#ffd54f,stroke:#b28704,color:#1f2328
+    class send,approve you
+```
+
+Yellow is you. Every draft waits in Gmail until you send it. On autopilot those steps happen without you, unless the tool has doubts. With `cms: manual`, which is the default, you add the link yourself and the tool tells you what to put where.
+
 1. **Finding.** Gmail's search looks for the usual words in nine languages. With [Jev](https://typesafe.ai), a model made for quick decisions, the tool looks at the first lines of every email instead and also finds offers that avoid those words. It only skips what Gmail files under Social or Forums.
 2. **Reading.** Claude reports what the person wants. It gets no tools and can't write to anybody. What happens next is up to plain old code in [`src/deal/next.ts`](src/deal/next.ts).
 3. **Checking the sites.** The offered sites are [opened and judged](#how-a-website-is-checked), up to 12 per email. Lists in the email or in a public Google Sheet are read. If there is no list, the answer asks for one.
